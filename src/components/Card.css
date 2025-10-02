@@ -1,0 +1,223 @@
+.card-generator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+}
+
+.inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+  width: 100%;
+  max-width: 400px;
+}
+
+.inputs input {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 16px;
+}
+
+.inputs button {
+  padding: 10px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.inputs button:hover {
+  background-color: #0056b3;
+}
+
+.card-container {
+  perspective: 1000px;
+}
+
+.card {
+  width: 100%;
+  max-width: 340px;
+  height: 210px;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.6s;
+}
+
+.card:hover {
+  transform: rotateY(180deg);
+}
+
+.card-front, .card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 12px;
+  border: 4px solid transparent;
+  border-image: linear-gradient(0deg, transparent, rgba(0, 123, 255, 0.5), transparent) 1;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.5), 0 0 15px rgba(0, 123, 255, 0.3);
+  padding: 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: borderFlow 3s linear infinite;
+}
+
+.card-front {
+  background: linear-gradient(135deg, #1a1a1a, #2d2d2d);
+}
+
+.card-back {
+  background: linear-gradient(135deg, #1a1a1a, #2d2d2d);
+  transform: rotateY(180deg);
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.card-back::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Durga_Mata.jpg/220px-Durga_Mata.jpg');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.3;
+  z-index: 0;
+}
+
+.card-back h2, .card-back p {
+  position: relative;
+  z-index: 1;
+}
+
+.confetti {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: #fff;
+  animation: fall 3s linear infinite;
+}
+
+.confetti:nth-child(1) { left: 10%; animation-delay: 0s; }
+.confetti:nth-child(2) { left: 20%; animation-delay: 0.5s; background: #ff0; }
+.confetti:nth-child(3) { left: 30%; animation-delay: 1s; background: #f0f; }
+.confetti:nth-child(4) { left: 40%; animation-delay: 1.5s; background: #0ff; }
+.confetti:nth-child(5) { left: 50%; animation-delay: 2s; background: #f00; }
+.confetti:nth-child(6) { left: 60%; animation-delay: 2.5s; background: #0f0; }
+.confetti:nth-child(7) { left: 70%; animation-delay: 3s; background: #00f; }
+.confetti:nth-child(8) { left: 80%; animation-delay: 3.5s; background: #ff0; }
+.confetti:nth-child(9) { left: 90%; animation-delay: 4s; background: #f0f; }
+
+@keyframes fall {
+  0% { top: -10px; transform: rotate(0deg); }
+  100% { top: 220px; transform: rotate(360deg); }
+}
+
+@keyframes borderFlow {
+  0% {
+    border-image: linear-gradient(0deg, transparent, rgba(0, 123, 255, 0.5), transparent) 1;
+  }
+  100% {
+    border-image: linear-gradient(360deg, transparent, rgba(0, 123, 255, 0.5), transparent) 1;
+  }
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.profile-pic {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 2px solid rgba(0, 123, 255, 0.7);
+  margin-right: 15px;
+  opacity: 0.7;
+}
+
+.user-info {
+  text-align: left;
+}
+
+.username {
+  margin: 0;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.profession {
+  margin: 5px 0 0 0;
+  font-size: 14px;
+  color: #cccccc;
+}
+
+.card-stats {
+  display: flex;
+  justify-content: space-around;
+  width: 100%;
+}
+
+.stat {
+  text-align: center;
+}
+
+.count {
+  display: block;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.label {
+  font-size: 12px;
+  color: #cccccc;
+}
+
+@media (max-width: 600px) {
+  .card {
+    max-width: 280px;
+    height: 180px;
+  }
+
+  .profile-pic {
+    width: 60px;
+    height: 60px;
+  }
+
+  .username {
+    font-size: 14px;
+  }
+
+  .profession {
+    font-size: 10px;
+  }
+
+  .count {
+    font-size: 20px;
+  }
+
+  .label {
+    font-size: 10px;
+  }
+
+  .card-front, .card-back {
+    padding: 15px;
+  }
+
+  .card-header {
+    margin-bottom: 15px;
+  }
+}

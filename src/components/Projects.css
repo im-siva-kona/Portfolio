@@ -1,0 +1,41 @@
+.projects {
+  padding: 2rem 0;
+  background-color: #f4f4f4;
+}
+
+.projects .container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.projects h2 {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.project-item {
+  margin-bottom: 2rem;
+  padding: 1rem;
+  background-color: white;
+  border-radius: 5px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.project-item h3 {
+  margin-top: 0;
+}
+
+.project-item p {
+  margin: 0.5rem 0;
+  font-weight: bold;
+}
+
+.project-item ul {
+  margin: 1rem 0;
+  padding-left: 1.5rem;
+}
+
+.project-item li {
+  margin-bottom: 0.5rem;
+}

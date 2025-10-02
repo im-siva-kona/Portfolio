@@ -1,0 +1,25 @@
+.achievements {
+  padding: 2rem 0;
+}
+
+.achievements .container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.achievements h2 {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.achievements ul {
+  list-style-type: none;
+  padding: 0;
+  text-align: center;
+}
+
+.achievements li {
+  padding: 0.5rem 0;
+  font-size: 1.1rem;
+}
